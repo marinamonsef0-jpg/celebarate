@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="celebrate.css">
+</head>
+<body>
+    <canvas id="confetti"></canvas>
+    <div class="header">
+    <p>A CELEBRATION</p>
+    <H1>Lets Celebrate</H1>
+    <h1>Medo!</h1>
+
+   
+    <div class="center">
+   <button class="btn" onclick="startCelebration()">CELEBRATE!</button>
+   </div>
+    </div>
+
+    <div class="mem">
+        <p>MEMORIES</p>
+        <H1>Our Beautiful Moments</H1>
+     <div class="gallery">
+    <img src="img.jpg">
+    <img src="img1.jpg">
+    <img src="img2.jpg">
+    <img src="img3.jpg">
+    <img src="img4.jpg">
+    <img src="love.jpg.jpg">
+     </div>
+    </div>
+     
+    <div class="text">
+    <h1>MESSAGE TO MEDO</h1>
+    <h2>حبيبي</h2>
+    <h5>كل سنة وانت طيب يا حبيبي، وكل سنة وانت السبب في كل الراحة والسعادة اللي بقيت بحس بيها. ❤️</h5>
+    <h5>يارب تفضل دايماً معايا، ونعيش سوا أيام كتير حلوة وخفيفة، وأفضل أشوفك مبسوط ومرتاح طول العم</h5>
+    <h5>I really can't explain how much you mean to me. With you, everything feels softer, safer, and happier.</h5>
+    <h5>Your care, your words, and even the smallest details you do always make my heart feel full.</h5>
+    <h5>I hope we always stay this close, sharing our days, our little moments, and building beautiful</h5>
+    <h5>memories together. And no matter what happens, I just want you to know that you'll always have a</h5>
+    <h5>very special place in my heart. ❤️</h5>
+    <h2>Your girl ❤️</h2>
+    </div>
+
+
+    <div class="test">
+        <h1>Watch This🎬 </h1>
+        <video width="500" height="500" controls>
+    <source src="video.mp4" type="video/mp4">
+</video>
+    </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ <script>
+const canvas = document.getElementById("confetti");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let pieces = [];
+let animationId;
+let stopTime;
+
+function startCelebration(){
+    createConfetti();
+    animate();
+
+    // ⏱ بعد 5 ثواني نوقف الزينة
+    stopTime = setTimeout(stopCelebration, 5000);
+}
+
+function createConfetti(){
+    pieces = [];
+
+    for(let i = 0; i < 150; i++){
+        pieces.push({
+            x: Math.random() * canvas.width,
+            y: Math.random() * canvas.height - canvas.height,
+            size: Math.random() * 6 + 3,
+            speed: Math.random() * 5 + 2,
+            color: `hsl(${Math.random()*360}, 100%, 50%)`
+        });
+    }
+}
+
+function animate(){
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    pieces.forEach(p => {
+        ctx.fillStyle = p.color;
+        ctx.fillRect(p.x, p.y, p.size, p.size);
+
+        p.y += p.speed;
+
+        if(p.y > canvas.height){
+            p.y = -10;
+        }
+    });
+
+    animationId = requestAnimationFrame(animate);
+}
+
+function stopCelebration(){
+    cancelAnimationFrame(animationId); // توقف الحركة
+    ctx.clearRect(0, 0, canvas.width, canvas.height); // يمسح الزينة
+}
+</script>
+</body>
+</html>

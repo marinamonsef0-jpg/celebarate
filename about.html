@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="about.css">
+</head>
+<body>
+    <div class="header">
+    <h1>Quick Quiz For Medo !</h1>
+    <p>جاوب صح عشان تعرف تعدي</p>
+   </div>
+
+    <div class="question">
+     <p>السؤال الاول</p>
+     <h3>مين ياخد المركز الاول ف حياتك ؟</h3>
+
+    <label class="answer-box" ><input type="radio" name="q1" value="1" > الماتش طبعا</label><br>
+    <label class="answer-box" ><input type="radio" name="q1" value="2">صينية بسبوسة بالقشطة</label><br>
+    <label class="answer-box" ><input type="radio" name="q1">انا وبكامل اناقتي</label>
+    </div>
+    
+
+     <div class="question">
+     <p>السؤال الثاني</p>
+     <h3>لو لقيتني بقلب في موبايلك؟</h3>
+
+    <label class="answer-box" ><input type="radio" name="q2" value="1"> هعمل نفسي نايم</label><br>
+    <label class="answer-box" ><input type="radio" name="q2" value="2">هتخانق واقول خصوصية</label><br>
+    <label class="answer-box" ><input type="radio" name="q2">هقولك فداكي الموبايل وصاحبه</label>
+    </div>
+
+     <div class="question">
+     <p>السؤال الثالث</p>
+     <h3>لو طبخت طبخة ومطلعتش حلوة ؟</h3>
+
+    <label class="answer-box" ><input type="radio" name="q3"> هتقولي تسلم ايدك وتاكل وانت ساكت</label><br>
+    <label class="answer-box" ><input type="radio" name="q3" value="1">هتطلب دليفري من ورايا</label><br>
+    <label class="answer-box" ><input type="radio" name="q3" value="2">هتقولي اية العك ده ؟</label>
+    </div>
+    <a href="celebrate.html">
+    <div class="center">
+   <button class="btn">تأكيد الأجابات</button>
+</div>
+    </a>
+
+    <!-- Popup -->
+<div id="popup" class="popup">
+  <div class="popup-box">
+    <p> طب مفيش عييد ميلاد 😡</p>
+    <button onclick="closePopup()">حاول تاني </button>
+  </div>
+</div>
+
+<script>
+const answers = document.querySelectorAll('input[type="radio"]');
+const popup = document.getElementById("popup");
+
+answers.forEach((input) => {
+    input.addEventListener("change", function () {
+
+        if (this.value === "1" || this.value === "2") {
+            popup.style.display = "flex";
+        }
+
+    });
+});
+
+function closePopup() {
+    popup.style.display = "none";
+}
+
+</script>
+</body>
+</html>

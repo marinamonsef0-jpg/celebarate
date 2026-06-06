@@ -1,0 +1,98 @@
+body{
+    margin: 0;
+    padding: 0; 
+    background-color: rgb(236, 200, 228); 
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;     
+    min-height: 100vh;
+}
+.container{
+    text-align: center;
+    color: rgb(128, 10, 10);
+}
+.btn{
+    padding: 10px 20px;
+    margin-top: 20px;
+    border-radius: 20px;
+    color: white;
+    background-color: rgb(128, 10, 10);
+    display: inline-block;
+    text-decoration: none;
+}
+.linked_text{
+    display: flex;
+    align-items: center;
+    text-align: center;
+    justify-content: center;
+    gap: 20px;
+}
+.linked_text::before ,
+.linked_text::after{
+    content: " ";
+    height: 2px;
+    background-color: black;
+    width: 100px;
+}
+.birthday-name{
+    color: black;
+}
+.subtitle{
+    color: black;
+}
+
+/* tablet */
+
+@media (max-width: 768px) {
+
+    .linked_text::before,
+
+    .linked_text::after {
+
+        width: 60px;
+
+    }
+
+    h1 {
+
+        font-size: 22px;
+
+    }
+
+    .btn {
+
+        font-size: 14px;
+
+        padding: 8px 16px;
+
+    }
+
+}
+
+/* mobile */
+
+@media (max-width: 480px) {
+
+    .linked_text::before,
+
+    .linked_text::after {
+
+        width: 40px;
+
+    }
+
+    h1 {
+
+        font-size: 18px;
+
+    }
+
+    .container {
+
+        padding: 10px;
+
+    }
+
+}
